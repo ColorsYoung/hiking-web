@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { Users, Clock } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 const requests = [
   { id: 1, user: 'Sarah K.', trail: 'Doi Pui Loop', slots: 5, filled: 3, time: 'Sat, 6:00 AM', avatar: 'S' },
@@ -11,11 +12,12 @@ const requests = [
 ];
 
 export default function BuddyPulse() {
+  const { t } = useLanguage();
   return (
     <div className="flex flex-col h-full w-full p-6">
       <div className="flex justify-between items-center mb-6">
         <div className="flex items-center gap-2">
-          <h3 className="text-xl font-bold text-white tracking-wide">Buddy Pulse</h3>
+          <h3 className="text-xl font-bold text-white tracking-wide">{t.buddy.title}</h3>
           <span className="flex h-2 w-2 relative">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-neon-lime opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-neon-lime"></span>
@@ -39,11 +41,11 @@ export default function BuddyPulse() {
                 </div>
                 <div>
                   <h4 className="text-sm font-semibold text-white">{req.trail}</h4>
-                  <p className="text-xs text-gray-400">Host: {req.user}</p>
+                  <p className="text-xs text-gray-400">{t.buddy.host}: {req.user}</p>
                 </div>
               </div>
               {req.filled === req.slots ? (
-                <span className="text-[10px] font-bold text-forest-dark bg-neon-lime px-2 py-0.5 rounded-full">FULL</span>
+                <span className="text-[10px] font-bold text-forest-dark bg-neon-lime px-2 py-0.5 rounded-full">{t.buddy.full}</span>
               ) : (
                 <span className="text-[10px] text-gray-400 flex items-center gap-1">
                   <Clock className="w-3 h-3" /> {req.time}
@@ -53,7 +55,7 @@ export default function BuddyPulse() {
 
             <div className="space-y-1">
               <div className="flex justify-between text-[10px] text-gray-400">
-                <span>{req.filled}/{req.slots} Hikers</span>
+                <span>{req.filled}/{req.slots} {t.buddy.hikers}</span>
               </div>
               <div className="w-full h-1.5 bg-gray-700 rounded-full overflow-hidden">
                 <div
@@ -65,7 +67,7 @@ export default function BuddyPulse() {
 
             {req.filled !== req.slots && (
               <button className="w-full mt-3 py-1.5 text-xs font-medium text-white border border-white/20 rounded-lg hover:bg-white hover:text-forest-dark transition-all">
-                Join Request
+                {t.buddy.joinRequest}
               </button>
             )}
           </motion.div>

@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
+import { useLanguage } from '@/contexts/LanguageContext';
 import { MapPin, Activity, Ruler, ChevronDown } from 'lucide-react';
 
 type FilterType = 'region' | 'difficulty' | 'distance';
@@ -17,6 +18,7 @@ const difficulties = [
 const distances = ['< 5km', '5-10km', '10-20km', '> 20km'];
 
 export default function TrailFilters() {
+  const { t } = useLanguage();
   const [activeFilter, setActiveFilter] = useState<FilterType | null>(null);
 
   return (
@@ -28,21 +30,21 @@ export default function TrailFilters() {
       >
         <FilterButton
           icon={<MapPin className="w-4 h-4" />}
-          label="Region"
+          label={t.filters.region}
           isActive={activeFilter === 'region'}
           onClick={() => setActiveFilter(activeFilter === 'region' ? null : 'region')}
         />
         <div className="w-[1px] h-6 bg-white/10 mx-1" />
         <FilterButton
           icon={<Activity className="w-4 h-4" />}
-          label="Difficulty"
+          label={t.filters.difficulty}
           isActive={activeFilter === 'difficulty'}
           onClick={() => setActiveFilter(activeFilter === 'difficulty' ? null : 'difficulty')}
         />
         <div className="w-[1px] h-6 bg-white/10 mx-1" />
         <FilterButton
           icon={<Ruler className="w-4 h-4" />}
-          label="Distance"
+          label={t.filters.distance}
           isActive={activeFilter === 'distance'}
           onClick={() => setActiveFilter(activeFilter === 'distance' ? null : 'distance')}
         />
@@ -58,7 +60,7 @@ export default function TrailFilters() {
           {difficulties.map((diff) => (
             <button key={diff.name} className="flex items-center gap-3 w-full p-2 hover:bg-white/5 rounded-lg transition-colors text-left text-sm text-gray-200">
               <span className={cn("w-3 h-3 rounded-full shadow-[0_0_8px]", diff.color)} style={{ boxShadow: `0 0 8px currentColor` }} />
-              {diff.name}
+              {t.filters.difficulties[diff.name as keyof typeof t.filters.difficulties]}
             </button>
           ))}
         </motion.div>

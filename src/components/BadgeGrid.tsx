@@ -1,5 +1,8 @@
+'use client';
+
 import { Award, Mountain, Sunrise, Flame } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 const badges = [
   { id: 1, name: 'Cloud Hunter', icon: SwitchCameraIcon, rarity: 'common' }, // Mock icons
@@ -13,10 +16,15 @@ function SwitchCameraIcon(props: any) {
 }
 
 export default function BadgeGrid() {
+  const { t } = useLanguage();
+
   return (
     <div className="grid grid-cols-4 gap-4 p-4">
       {badges.map((badge) => {
         const Icon = badge.icon;
+        // Create key by removing spaces: 'Cloud Hunter' -> 'CloudHunter'
+        const badgeKey = badge.name.replace(/\s+/g, '') as keyof typeof t.badges;
+
         return (
           <div key={badge.id} className="flex flex-col items-center gap-2">
             <div className={cn(
@@ -28,7 +36,9 @@ export default function BadgeGrid() {
             )}>
               <Icon className="w-6 h-6" />
             </div>
-            <span className="text-[10px] text-gray-400 text-center leading-tight">{badge.name}</span>
+            <span className="text-[10px] text-gray-400 text-center leading-tight">
+              {t.badges[badgeKey] || badge.name}
+            </span>
           </div>
         )
       })}
