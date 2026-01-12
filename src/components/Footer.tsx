@@ -4,6 +4,7 @@ import { Home, Compass, User, Map, Search } from 'lucide-react';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { motion } from 'framer-motion';
+import { useRouter } from 'next/navigation';
 
 const navItems = [
   { id: 'home', icon: Home, label: 'Home' },
@@ -22,12 +23,18 @@ function UsersIcon(props: any) {
 }
 
 export default function MobileFooter() {
+  const router = useRouter();
   const [active, setActive] = useState('home');
 
   const handleNavClick = (id: string) => {
     setActive(id);
     if (typeof navigator !== 'undefined' && navigator.vibrate) {
       navigator.vibrate(10); // Light haptic feedback
+    }
+    if (id === 'community') {
+      router.push('/buddy');
+    } else if (id === 'home') {
+      router.push('/');
     }
   };
 

@@ -23,6 +23,7 @@ export default function RootLayout({
     <html lang="en">
       <body
         className={`${inter.variable} antialiased bg-forest-dark text-white`}
+        suppressHydrationWarning
       >
         <LanguageProvider>
           <LanguageSwitcher />
